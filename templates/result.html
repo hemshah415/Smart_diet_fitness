@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container result-section">
+    <div class="result-header">
+        <h1>AI Analysis Complete</h1>
+        <p>Here is your personalized diet and fitness profile.</p>
+    </div>
+
+    <div class="results-grid">
+        <!-- Prediction Summary Card -->
+        <div class="glass-card prediction-card">
+            <h2>Analysis for {{ data.name }}</h2>
+            
+            <div class="risk-badge goal-{{ data.goal|replace(' ', '-')|replace('/', '')|lower }}">
+                Recommended Goal: {{ data.goal }}
+            </div>
+            
+            <div class="academic-summary" style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: left;">
+                <h3><i class="fa-solid fa-notes-medical"></i> Body Profile</h3>
+                <ul class="summary-list">
+                    <li><span>Age:</span> <strong>{{ data.age }}</strong></li>
+                    <li><span>BMI:</span> <strong>{{ data.bmi }}</strong></li>
+                    <li><span>Fitness Cluster:</span> <strong>Group {{ data.cluster }}</strong></li>
+                </ul>
+            </div>
+
+            <div class="input-summary">
+                <h3><i class="fa-solid fa-list-check"></i> Lifestyle Inputs</h3>
+                <ul>
+                    <li><span>Calories:</span> <strong>{{ data.calories }} kcal</strong></li>
+                    <li><span>Protein:</span> <strong>{{ data.protein }} g</strong></li>
+                    <li><span>Steps:</span> <strong>{{ data.steps }} per day</strong></li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/" class="btn-primary"><i class="fa-solid fa-rotate-left"></i> New Prediction</a>
+                <a href="/database" class="btn-secondary"><i class="fa-solid fa-database"></i> View History</a>
+            </div>
+        </div>
+
+        <!-- Visualizations Card -->
+        <div class="glass-card visualizations-card">
+            <h2><i class="fa-solid fa-chart-pie"></i> Visual Insights</h2>
+            <p class="insight-desc">Comparison of your daily metrics.</p>
+            
+            <div class="graphs-container" 
+                 data-cal="{{ data.calories }}"
+                 data-pro="{{ data.protein }}"
+                 data-steps="{{ data.steps }}">
+                
+                <div class="chart-wrapper">
+                    <canvas id="lifestyleChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.querySelector('.graphs-container');
+        const cal = parseInt(container.getAttribute('data-cal'));
+        const pro = parseInt(container.getAttribute('data-pro'));
+        const steps = parseInt(container.getAttribute('data-steps'));
+
+        // Lifestyle Radar/Bar Chart
+        const ctx = document.getElementById('lifestyleChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Calories (x10)', 'Protein', 'Steps (x100)'],
+                datasets: [{
+                    label: 'Your Metrics',
+                    data: [cal / 10, pro, steps / 100],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(236, 72, 153, 0.8)',
+                        'rgba(16, 185, 129, 0.8)'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#475569' },
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#475569' },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

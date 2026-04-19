@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container hero-section">
+    <div class="hero-text">
+        <h1 class="hero-title">User <span class="gradient-text">Database</span></h1>
+        <p class="hero-subtitle">Historical records of all fitness predictions processed by the system.</p>
+    </div>
+
+    <div class="glass-card table-card">
+        <div class="table-responsive">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>BMI</th>
+                        <th>Goal</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>#{{ record[0] }}</td>
+                        <td><strong>{{ record[1] }}</strong></td>
+                        <td>{{ record[2] }}</td>
+                        <td>{{ record[3] }}</td>
+                        <td>
+                            <span class="status-badge status-{{ record[6]|replace(' ', '-')|replace('/', '')|lower }}">
+                                {{ record[6] }}
+                            </span>
+                        </td>
+                        <td class="timestamp">{{ record[8][:16] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="no-records">No predictions have been made yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-footer">
+            <a href="/" class="btn-primary"><i class="fa-solid fa-plus"></i> New Prediction</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
